@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学习养成计划系统 - 美化版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <section id="authPage" class="auth-page">
+    <div class="auth-shell">
+      <div class="auth-hero">
+        <div class="brand-mark">✦</div>
+        <p class="eyebrow">Study Habit Planner</p>
+        <h1>让学习计划<br><span>更清晰，也更有反馈</span></h1>
+        <p class="hero-desc">
+          支持真实注册登录、密码验证、任务打卡、进度统计与管理员权限管理，适合课程项目答辩演示。
+        </p>
+        <div class="feature-pills">
+          <span>🔐 密码登录</span>
+          <span>📅 打卡日历</span>
+          <span>📊 学习统计</span>
+          <span>🛡 管理员权限</span>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="card-topline">
+          <span>V3 美化版</span>
+          <span>Node.js + Express</span>
+        </div>
+        <h2>欢迎回来</h2>
+        <p class="muted">登录或注册后开始管理你的学习任务。</p>
+
+        <div class="tabs">
+          <button id="loginTab" class="active" onclick="setMode('login')">登录</button>
+          <button id="registerTab" onclick="setMode('register')">注册</button>
+        </div>
+
+        <label>用户名</label>
+        <div class="input-wrap">
+          <span>👤</span>
+          <input id="usernameInput" placeholder="请输入用户名" />
+        </div>
+
+        <label>密码</label>
+        <div class="input-wrap">
+          <span>🔑</span>
+          <input id="passwordInput" type="password" placeholder="请输入密码，至少6位" />
+        </div>
+
+        <div id="confirmBox" class="hidden">
+          <label>确认密码</label>
+          <div class="input-wrap">
+            <span>✅</span>
+            <input id="confirmInput" type="password" placeholder="请再次输入密码" />
+          </div>
+        </div>
+
+        <button id="submitBtn" class="primary-btn full" onclick="submitAuth()">登录</button>
+
+        <div class="demo-box">
+          <strong>管理员演示账号</strong>
+          <span>admin / admin123</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appPage" class="app-page hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="brand-icon">📘</div>
+        <div>
+          <strong>学习养成</strong>
+          <span>Habit Planner</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#dashboard" class="nav-active">总览</a>
+        <a href="#taskCreate">添加任务</a>
+        <a href="#taskListCard">任务列表</a>
+        <a href="#calendarCard">打卡日历</a>
+      </nav>
+      <div class="side-tip">
+        <span>今日建议</span>
+        <p>先完成高优先级任务，再处理低优先级任务。</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="dashboard">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h1>你好，<span id="currentUser"></span></h1>
+          <p class="muted">今天也继续完成一个小目标吧。</p>
+        </div>
+        <div class="user-chip">
+          <span id="roleText">普通用户</span>
+          <button class="ghost-btn" onclick="logout()">退出登录</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card purple">
+          <span>总任务数</span>
+          <strong id="totalCount">0</strong>
+          <small>全部学习计划</small>
+        </div>
+        <div class="stat-card green">
+          <span>已完成</span>
+          <strong id="finishedCount">0</strong>
+          <small>已完成打卡</small>
+        </div>
+        <div class="stat-card orange">
+          <span>今日新增</span>
+          <strong id="todayAddCount">0</strong>
+          <small>今天创建任务</small>
+        </div>
+        <div class="stat-card blue">
+          <span>完成率</span>
+          <strong id="rateCount">0%</strong>
+          <small>任务完成比例</small>
+        </div>
+      </section>
+
+      <section id="adminPanel" class="panel admin-panel hidden">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Admin</p>
+            <h2>管理员权限管理</h2>
+          </div>
+          <span class="badge">仅管理员可见</span>
+        </div>
+        <p class="muted">管理员可以查看用户列表、修改用户角色，并维护系统推荐任务。</p>
+        <div class="split-grid">
+          <div>
+            <h3>用户列表</h3>
+            <div id="userList" class="list-stack"></div>
+          </div>
+          <div class="mini-form">
+            <h3>新增系统推荐任务</h3>
+            <input id="recTitle" placeholder="推荐任务名称，例如：整理错题本" />
+            <input id="recTopic" placeholder="主题，例如：复习" />
+            <select id="recPriority">
+              <option value="high">高优先级</option>
+              <option value="medium" selected>中优先级</option>
+              <option value="low">低优先级</option>
+            </select>
+            <label class="check"><input id="recReview" type="checkbox" /> 需要复习提醒</label>
+            <button class="primary-btn" onclick="addRecommendAdmin()">添加推荐任务</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="split-grid">
+        <div class="panel" id="taskCreate">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Create</p>
+              <h2>添加学习任务</h2>
+            </div>
+            <span class="badge soft">自定义</span>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label>任务名称</label>
+              <input id="taskTitle" placeholder="例如：背20个英语单词" />
+            </div>
+            <div>
+              <label>学习主题</label>
+              <input id="taskTopic" placeholder="例如：英语 / 数学 / 复习" />
+            </div>
+            <div>
+              <label>完成时间</label>
+              <input id="taskDeadline" type="datetime-local" />
+            </div>
+            <div>
+              <label>优先级</label>
+              <select id="taskPriority">
+                <option value="high">高优先级</option>
+                <option value="medium" selected>中优先级</option>
+                <option value="low">低优先级</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="check"><input id="needReview" type="checkbox" /> 需要复习提醒</label>
+          <button class="primary-btn" onclick="addTask()">添加到计划</button>
+        </div>
+
+        <div class="panel recommend-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Recommend</p>
+              <h2>系统推荐任务</h2>
+            </div>
+            <span class="badge soft">快速添加</span>
+          </div>
+          <div id="recommendList" class="list-stack"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="taskListCard">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Tasks</p>
+            <h2>任务列表</h2>
+          </div>
+          <span class="badge soft">打卡管理</span>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section class="split-grid">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Progress</p>
+              <h2>学习进度</h2>
+            </div>
+          </div>
+          <div class="progress-bg"><div id="progressBar">0%</div></div>
+          <p class="muted progress-note">完成一个任务，进度条会自动更新。</p>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Analysis</p>
+              <h2>任务分析</h2>
+            </div>
+          </div>
+          <table>
+            <tr><td>总任务数</td><td id="tableTotal">0</td></tr>
+            <tr><td>已完成任务</td><td id="tableFinished">0</td></tr>
+            <tr><td>今日新增任务</td><td id="tableTodayAdd">0</td></tr>
+            <tr><td>今日完成任务</td><td id="tableTodayFinished">0</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="calendarCard">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Calendar</p>
+            <h2>最近 7 天打卡日历</h2>
+          </div>
+          <span class="badge soft">学习记录</span>
+        </div>
+        <div id="calendar" class="calendar"></div>
+      </section>
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+{
+  "users": [
+    {
+      "id": 1783665744880,
+      "username": "admin",
+      "passwordHash": "$2a$10$.oinT93uEmIzke0KwRXcauWt56zk6egGUOq2.HvzoZHKsrKCPEYty",
+      "role": "admin",
+      "createdAt": "2026-07-10T06:42:24.952Z",
+      "tasks": []
+    },
+    {
+      "id": 1783665806839,
+      "username": "张三",
+      "passwordHash": "$2a$10$v8RJvYkuJD3RDzotRUmrRu5kzoltvH2BU5J8Y0m6FqgfxshD64yU2",
+      "role": "admin",
+      "createdAt": "2026-07-10T06:43:26.948Z",
+      "tasks": [
+        {
+          "id": 1783665822898,
+          "title": "背20个英语单词",
+          "topic": "英语",
+          "deadline": "2026-07-10T08:43",
+          "priority": "medium",
+          "needReview": true,
+          "completed": true,
+          "createdAt": "2026-07-10",
+          "completedAt": "2026-07-10",
+          "reminded": false
+        },
+        {
+          "id": 1783665836921,
+          "title": "背单词",
+          "topic": "英语",
+          "deadline": "2026-07-10T14:43",
+          "priority": "medium",
+          "needReview": false,
+          "completed": false,
+          "createdAt": "2026-07-10",
+          "completedAt": null,
+          "reminded": false
+        }
+      ]
+    },
+    {
+      "id": 1783665895370,
+      "username": "用户2",
+      "passwordHash": "$2a$10$Jfsb3iAa8E9UN86hKd6pyuD5bHR7tUjJilzXH4ZLijGftZEEloLOS",
+      "role": "user",
+      "createdAt": "2026-07-10T06:44:55.462Z",
+      "tasks": []
+    },
+    {
+      "id": 1783666762733,
+      "username": "张四",
+      "passwordHash": "$2a$10$K.txs9yiEKcZ7vwH54yknuZHOUIFzFFEfNItex34zIUN6Km6AANE2",
+      "role": "user",
+      "createdAt": "2026-07-10T06:59:22.830Z",
+      "tasks": [
+        {
+          "id": 1783666766430,
+          "title": "完成一套数学练习",
+          "topic": "数学",
+          "deadline": "2026-07-10T08:59",
+          "priority": "high",
+          "needReview": false,
+          "completed": true,
+          "createdAt": "2026-07-10",
+          "completedAt": "2026-07-10",
+          "reminded": false
+        }
+      ]
+    },
+    {
+      "id": 1783667854425,
+      "username": "阿珍小宝贝",
+      "passwordHash": "$2a$10$GzaNndweiEirxThqqOBmlelJjqdThc4K5o9TEUWkxM/nzNd8/B2sq",
+      "role": "user",
+      "createdAt": "2026-07-10T07:17:34.490Z",
+      "tasks": []
+    },
+    {
+      "id": 1783668308279,
+      "username": "Mpan",
+      "passwordHash": "$2a$10$99ooRjxpIUVFJVmNpRg9OuyElcUZ9kYYGjwROuC/GC4iFXuomgLyG",
+      "role": "user",
+      "createdAt": "2026-07-10T07:25:08.433Z",
+      "tasks": []
+    },
+    {
+      "id": 1783668803210,
+      "username": "567",
+      "passwordHash": "$2a$10$.eoBz3pyCRMWgx6CdWh6oOnGOkBzb/QqQJwbfLacOPhJvdv38vkFm",
+      "role": "user",
+      "createdAt": "2026-07-10T07:33:23.366Z",
+      "tasks": []
+    },
+    {
+      "id": 1783669227053,
+      "username": "沈嘻嘻",
+      "passwordHash": "$2a$10$eDBRgE5Y9U7SUt4m1ZkVEuTzHfc7kZ9aUJ.8/KHvyZZ2DXa7H65KC",
+      "role": "user",
+      "createdAt": "2026-07-10T07:40:27.186Z",
+      "tasks": [
+        {
+          "id": 1783669332828,
+          "title": "抱大腿计划",
+          "topic": "tww年入156w",
+          "deadline": "2029-07-01T15:41",
+          "priority": "high",
+          "needReview": false,
+          "completed": true,
+          "createdAt": "2026-07-10",
+          "completedAt": "2026-07-10",
+          "reminded": false
+        }
+      ]
+    }
+  ],
+  "recommendTasks": [
+    {
+      "id": 2,
+      "title": "完成一套数学练习",
+      "topic": "数学",
+      "priority": "high",
+      "needReview": false
+    },
+    {
+      "id": 3,
+      "title": "阅读专业书30分钟",
+      "topic": "阅读",
+      "priority": "low",
+      "needReview": true
+    },
+    {
+      "id": 4,
+      "title": "整理今日错题",
+      "topic": "复习",
+      "priority": "high",
+      "needReview": true
+    }
+  ]
+}
